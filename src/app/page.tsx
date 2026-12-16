@@ -42,11 +42,14 @@ const getDivisionCardTitleClass = (name?: string) => {
   const totalLen = trimmed.length;
   const longestWordLen = Math.max(...trimmed.split(/\s+/).map((w) => w.length));
 
-  if (totalLen > 25 || longestWordLen > 13) {
-    return "text-base sm:text-lg md:text-2xl leading-tight";
+  if (totalLen > 25 || longestWordLen > 12) {
+    return "text-sm sm:text-lg md:text-2xl leading-tight";
   }
-  if (totalLen > 14 || longestWordLen > 9) {
-    return "text-lg sm:text-xl md:text-3xl leading-tight";
+  if (totalLen > 14 || longestWordLen > 8) {
+    return "text-base sm:text-xl md:text-3xl leading-tight";
+  }
+  if (totalLen > 9 || longestWordLen > 6) {
+    return "text-xl sm:text-2xl md:text-4xl leading-tight";
   }
   return "text-2xl md:text-5xl leading-none";
 };
@@ -608,7 +611,7 @@ export default function Home() {
 
                   {/* Title banner at bottom */}
                   <div className="absolute inset-x-0 bottom-0 bg-black/90 backdrop-blur-md p-2 translate-y-0 border-t border-white/10 group-hover:border-orange-400/50 transition-colors duration-300">
-                    <h3 className="text-white group-hover:text-orange-400 transition-colors font-bold text-[8px] md:text-xs tracking-wide truncate uppercase">{item.title}</h3>
+                    <h3 className="text-white group-hover:text-orange-400 transition-colors font-bold text-[8.5px] sm:text-[10px] md:text-xs tracking-wide break-words line-clamp-2 leading-snug uppercase">{item.title}</h3>
                   </div>
                 </div>
               ))}

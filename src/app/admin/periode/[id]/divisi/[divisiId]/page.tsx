@@ -366,8 +366,8 @@ export default function DetailDivisiPage({ params }: { params: Promise<{ id: str
         >
           <FaArrowLeft size={16} />
         </button>
-        <div>
-          <h2 className="text-2xl font-bold text-white">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-white break-normal [overflow-wrap:break-word]">
             {divisiInfo?.divisiName || "Divisi"}
           </h2>
           <p className="text-orange-500 font-medium text-sm mt-1">
@@ -378,7 +378,7 @@ export default function DetailDivisiPage({ params }: { params: Promise<{ id: str
 
       {/* SECTION: PENGURUS DIVISI */}
       <div className="bg-neutral-900/30 border border-neutral-800 rounded-3xl p-6">
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
           <h3 className="text-xl font-bold text-white flex items-center gap-3">
             <div className="p-2 bg-orange-500/20 text-orange-500 rounded-lg">
               <FaUserTie size={20} />
@@ -401,7 +401,7 @@ export default function DetailDivisiPage({ params }: { params: Promise<{ id: str
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
           {pengurusList.length === 0 ? (
             <div className="col-span-full p-6 text-center border border-neutral-800 rounded-2xl text-neutral-500">
               Belum ada pengurus di divisi ini.
@@ -418,11 +418,16 @@ export default function DetailDivisiPage({ params }: { params: Promise<{ id: str
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-white group-hover:text-orange-400 transition-colors break-all" title={p.pengurusName}>{p.pengurusName}</h4>
-                    <span className="inline-block mt-1 px-2 py-0.5 bg-neutral-800 text-orange-500 text-xs font-medium rounded border border-neutral-700">
+                    <h4
+                      className="font-bold text-sm sm:text-base text-white group-hover:text-orange-400 transition-colors whitespace-normal break-normal [overflow-wrap:break-word] leading-snug"
+                      title={p.pengurusName}
+                    >
+                      {p.pengurusName}
+                    </h4>
+                    <span className="inline-block mt-1.5 px-2 py-0.5 bg-neutral-800 text-orange-500 text-xs font-medium rounded border border-neutral-700 whitespace-normal break-normal [overflow-wrap:break-word]">
                       {p.role}
                     </span>
-                    <p className="text-xs text-neutral-500 mt-2">No. Anggota: {p.nomorAnggota}</p>
+                    <p className="text-xs text-neutral-500 mt-2 whitespace-normal break-normal [overflow-wrap:break-word]">No. Anggota: {p.nomorAnggota}</p>
                   </div>
                 </div>
                 {/* Hover Actions */}
@@ -442,7 +447,7 @@ export default function DetailDivisiPage({ params }: { params: Promise<{ id: str
 
       {/* SECTION: PROGRAM KERJA */}
       <div className="bg-neutral-900/30 border border-neutral-800 rounded-3xl p-6">
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
           <h3 className="text-xl font-bold text-white flex items-center gap-3">
             <div className="p-2 bg-blue-500/20 text-blue-500 rounded-lg">
               <FaBriefcase size={20} />

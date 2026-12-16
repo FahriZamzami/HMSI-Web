@@ -80,8 +80,8 @@ export default function GalleryPage() {
                   unoptimized 
                 />
 
-                <div className="absolute inset-x-0 bottom-0 bg-black/90 backdrop-blur-md p-3 translate-y-0 border-t border-white/10 group-hover:border-orange-400/50 transition-colors duration-300">
-                  <h3 className="text-white group-hover:text-orange-400 transition-colors font-bold text-[10px] md:text-xs tracking-wide truncate uppercase">
+                <div className="absolute inset-x-0 bottom-0 bg-black/90 backdrop-blur-md p-2.5 sm:p-3 translate-y-0 border-t border-white/10 group-hover:border-orange-400/50 transition-colors duration-300">
+                  <h3 className="text-white group-hover:text-orange-400 transition-colors font-bold text-[10px] md:text-xs tracking-wide break-words line-clamp-2 leading-snug uppercase">
                     {item.title}
                   </h3>
                   {item.created && (

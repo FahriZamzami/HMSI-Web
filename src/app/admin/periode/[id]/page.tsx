@@ -239,11 +239,17 @@ export default function DetailPeriodePage({ params }: { params: Promise<{ id: st
                   </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-white drop-shadow-md">
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+                  <h3 className={`font-bold text-white drop-shadow-md break-words min-w-0 flex-1 leading-snug ${
+                    d.divisiName.length > 22
+                      ? "text-sm sm:text-base"
+                      : d.divisiName.length > 14
+                        ? "text-base sm:text-lg"
+                        : "text-lg sm:text-xl"
+                  }`}>
                     {d.divisiName}
                   </h3>
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 shrink-0">
                     <button
                       onClick={(e) => openEditModal(d, e)}
                       className="p-2 bg-neutral-900/80 hover:bg-orange-500 text-white rounded-lg backdrop-blur-sm transition-colors shadow-lg"

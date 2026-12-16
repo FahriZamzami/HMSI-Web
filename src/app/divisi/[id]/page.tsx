@@ -82,42 +82,57 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
     };
 
     const getHeroDivisiNameClass = (name?: string) => {
-        if (!name) return "text-6xl md:text-8xl lg:text-9xl leading-[0.8]";
+        if (!name) return "text-5xl sm:text-6xl md:text-8xl lg:text-9xl leading-[0.85]";
         const trimmed = name.trim();
         const totalLen = trimmed.length;
         const longestWordLen = Math.max(...trimmed.split(/\s+/).map((w) => w.length));
 
         if (totalLen > 28 || longestWordLen > 14) {
-            return "text-2xl sm:text-4xl md:text-5xl lg:text-6xl leading-[0.95]";
+            return "text-xl sm:text-3xl md:text-5xl lg:text-6xl leading-tight";
         }
         if (totalLen > 18 || longestWordLen > 11) {
-            return "text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.9]";
+            return "text-2xl sm:text-4xl md:text-6xl lg:text-7xl leading-[0.95]";
         }
         if (totalLen > 10 || longestWordLen > 7) {
-            return "text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.85]";
+            return "text-3xl sm:text-5xl md:text-7xl lg:text-8xl leading-[0.9]";
         }
-        return "text-6xl md:text-8xl lg:text-9xl leading-[0.8]";
+        return "text-5xl sm:text-6xl md:text-8xl lg:text-9xl leading-[0.85]";
     };
 
     const getMemberNameClass = (name?: string) => {
-        if (!name) return "text-3xl md:text-4xl lg:text-4xl leading-tight";
+        if (!name) return "text-2xl sm:text-3xl md:text-4xl lg:text-4xl leading-tight";
         const trimmed = name.trim();
         const totalLen = trimmed.length;
         const longestWordLen = Math.max(...trimmed.split(/\s+/).map((w) => w.length));
 
         if (totalLen > 32 || longestWordLen > 14) {
-            return "text-lg sm:text-xl md:text-2xl lg:text-xl xl:text-2xl leading-tight";
+            return "text-base sm:text-xl md:text-2xl lg:text-xl xl:text-2xl leading-tight";
         }
         if (totalLen > 22 || longestWordLen > 10) {
-            return "text-xl sm:text-2xl md:text-3xl lg:text-2xl xl:text-3xl leading-tight";
+            return "text-lg sm:text-2xl md:text-3xl lg:text-2xl xl:text-3xl leading-tight";
         }
         if (totalLen > 12 || longestWordLen > 7) {
-            return "text-2xl sm:text-3xl md:text-4xl lg:text-3xl xl:text-4xl leading-tight";
+            return "text-xl sm:text-3xl md:text-4xl lg:text-3xl xl:text-4xl leading-tight";
         }
         if (totalLen > 8 || longestWordLen > 5) {
-            return "text-3xl sm:text-4xl md:text-5xl lg:text-4xl xl:text-5xl leading-none";
+            return "text-2xl sm:text-4xl md:text-5xl lg:text-4xl xl:text-5xl leading-tight";
         }
-        return "text-4xl md:text-5xl lg:text-5xl xl:text-6xl leading-none";
+        return "text-3xl sm:text-5xl md:text-5xl lg:text-5xl xl:text-6xl leading-none";
+    };
+
+    const getMemberThumbNameClass = (name?: string) => {
+        if (!name) return "text-[9.5px] sm:text-[10px] lg:text-[11px]";
+        const trimmed = name.trim();
+        const totalLen = trimmed.length;
+        const longestWordLen = Math.max(...trimmed.split(/\s+/).map((w) => w.length));
+
+        if (totalLen > 24 || longestWordLen > 11) {
+            return "text-[8px] sm:text-[8.5px] lg:text-[9px]";
+        }
+        if (totalLen > 15 || longestWordLen > 8) {
+            return "text-[9px] sm:text-[9.5px] lg:text-[10px]";
+        }
+        return "text-[9.5px] sm:text-[10px] lg:text-[11px]";
     };
 
     useEffect(() => {
@@ -352,8 +367,8 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
                 {/* ================= SISI KANAN (4 Kolom): Grid Diperbesar (Keseimbangan Ruang Vertikal) ================= */}
                 <div className="lg:col-span-4 flex flex-col justify-center order-3 h-full self-center items-center lg:items-end">
                     
-                    {/* Melebarkan batas max-w dari 240px ke 320px agar item grid membesar proporsional */}
-                    <div className="w-full max-w-[280px] lg:max-w-[320px]">
+                    {/* Mobile-first lebar penuh proporsional agar kartu tidak mengecil & memotong nama */}
+                    <div className="w-full max-w-[360px] sm:max-w-[500px] md:max-w-[580px] lg:max-w-[330px]">
                         
                         {/* Mini Header Selector */}
                         <div className="mb-4 flex items-center justify-between gap-2 border-b border-white/10 pb-2">
@@ -374,15 +389,15 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
                                 </span>
                         </div>
 
-                        {/* Grid List Thumbnails - Diperbesar dengan gap-3 dan max-h dinaikkan agar ruang atas bawah seimbang */}
-                        <div className="grid grid-cols-4 sm:grid-cols-5 lg:grid-cols-2 gap-2 sm:gap-3 overflow-y-auto max-h-[160px] sm:max-h-[220px] lg:max-h-[560px] pr-1 no-scrollbar justify-center">
+                        {/* Grid List Thumbnails - Mobile-first 2 kolom (HP) / 3 kolom (tablet) / 2 kolom (desktop) agar nama lengkap tidak terpotong */}
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 sm:gap-3 overflow-y-auto max-h-[250px] sm:max-h-[300px] lg:max-h-[560px] pr-1 no-scrollbar justify-center">
                             {divisiData.pengurus?.map((member: any) => {
                                 const isActive = selectedMember?.pengurusId === member.pengurusId;
                                 return (
                                     <button
                                         key={member.pengurusId}
                                         onClick={() => setSelectedMember(member)}
-                                        className={`relative w-full aspect-square border transition-all duration-300 group overflow-hidden rounded-sm bg-zinc-900 ${
+                                        className={`relative w-full aspect-[4/4.3] sm:aspect-square border transition-all duration-300 group overflow-hidden rounded-sm bg-zinc-900 ${
                                             isActive 
                                                 ? "border-orange-400 bg-orange-400/5 ring-1 ring-orange-400/20 scale-[0.96]" 
                                                 : "border-white/5 bg-zinc-950/90 hover:border-white/20"
@@ -412,22 +427,16 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
                                             <div className="absolute left-0 top-0 w-1 h-full bg-orange-400 z-20"></div>
                                         )}
 
-                                        {/* Menggunakan multi-stop gradient (transparent -> black/40 -> black/80 -> black) */}
-                                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent pt-12 pb-3 px-2.5 text-left z-10 pointer-events-none flex flex-col justify-end min-h-[60%]">
+                                        {/* Menggunakan multi-stop gradient (transparent -> black/70 -> black) */}
+                                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent pt-6 pb-2 px-2 sm:pt-8 sm:pb-2.5 sm:px-2.5 text-left z-10 pointer-events-none flex flex-col justify-end">
                                             
-                                            {/* Menampilkan nama lengkap, teks membungkus rapi, tanpa split */}
-                                            <p className={`font-bold text-white uppercase tracking-tight leading-tight break-words line-clamp-2 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
-                                                member.pengurusName?.length > 24
-                                                    ? "text-[8.5px] lg:text-[9px]"
-                                                    : member.pengurusName?.length > 16
-                                                        ? "text-[9px] lg:text-[10px]"
-                                                        : "text-[10px] lg:text-[11px]"
-                                            }`}>
+                                            {/* Menampilkan nama lengkap utuh tanpa terpotong ellipsis */}
+                                            <p className={`font-bold text-white uppercase tracking-tight leading-snug break-words drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${getMemberThumbNameClass(member.pengurusName)}`}>
                                                 {member.pengurusName}
                                             </p>
                                             
                                             {/* Menampilkan jabatan lengkap, tanpa split */}
-                                            <p className="text-[7.5px] lg:text-[8px] font-mono text-zinc-400 uppercase tracking-tighter mt-1 leading-tight break-words drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
+                                            <p className="text-[7.5px] sm:text-[8px] font-mono text-zinc-300 uppercase tracking-tighter mt-0.5 leading-tight break-words drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]">
                                                 {member.role.replace(/_/g, " ")}
                                             </p>
                                             
@@ -567,7 +576,7 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
                                                 PRK-{String(proker.prokerId).padStart(3, '0')}
                                             </span>
                                             {/* Judul Proker di List */}
-                                            <span className="text-xs md:text-sm tracking-wide uppercase font-black italic break-words line-clamp-2">
+                                            <span className="text-xs md:text-sm tracking-wide uppercase font-black italic break-words">
                                                 {proker.prokerName}
                                             </span>
                                         </div>

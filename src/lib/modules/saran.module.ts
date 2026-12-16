@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { deleteUploadedFile } from "../utils/upload";
 
 const prisma = new PrismaClient();
 
@@ -23,7 +24,15 @@ export const SaranModule = {
   async delete(saranId: number) {
     if (!saranId) throw new Error("ID Saran dibutuhkan");
     try {
+      const oldSaran = await prisma.saran.findUnique({ where: { saranId } });
+      if (!oldSaran) throw new Error("Saran tidak ditemukan");
+
       await prisma.saran.delete({ where: { saranId } });
+
+      if (oldSaran.gambar) {
+        await deleteUploadedFile(oldSaran.gambar);
+      }
+
       return { message: "Saran berhasil dihapus" };
     } catch (error: any) {
       throw new Error(`Gagal menghapus saran: ${error.message}`);

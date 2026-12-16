@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { uploadImageWebp } from "../utils/upload";
+import { uploadImageWebp, deleteUploadedFile } from "../utils/upload";
 
 const prisma = new PrismaClient();
 
@@ -68,6 +68,9 @@ export const PostModule = {
     if (!data.postId) throw new Error("ID Post dibutuhkan");
 
     try {
+      const oldPost = await prisma.post.findUnique({ where: { postId: data.postId } });
+      if (!oldPost) throw new Error("Post tidak ditemukan");
+
       let fileName: string | undefined = undefined;
 
       if (data.file) {
@@ -86,6 +89,11 @@ export const PostModule = {
           ...(fileName && { gambar: fileName }),
         },
       });
+
+      if (fileName && oldPost.gambar) {
+        await deleteUploadedFile(oldPost.gambar);
+      }
+
       return { message: "Post berhasil diperbarui", data: post };
     } catch (error: any) {
       throw new Error(`Gagal memperbarui post: ${error.message}`);
@@ -98,7 +106,15 @@ export const PostModule = {
   async delete(postId: number) {
     if (!postId) throw new Error("ID Post dibutuhkan");
     try {
+      const oldPost = await prisma.post.findUnique({ where: { postId } });
+      if (!oldPost) throw new Error("Post tidak ditemukan");
+
       await prisma.post.delete({ where: { postId } });
+
+      if (oldPost.gambar) {
+        await deleteUploadedFile(oldPost.gambar);
+      }
+
       return { message: "Post berhasil dihapus" };
     } catch (error: any) {
       throw new Error(`Gagal menghapus post: ${error.message}`);
