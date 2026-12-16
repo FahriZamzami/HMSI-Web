@@ -29,7 +29,7 @@ async function main() {
         // 1. Buat User
         const adminUser = await tx.user.create({
             data: {
-                name: 'Admin HMSI',
+                name: 'admin@hmsi.org',
                 password: hashedSuperadminPassword,
             },
         })
