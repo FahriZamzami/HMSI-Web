@@ -36,6 +36,21 @@ interface GalleryItem {
 
 const emptySubscribe = () => () => {};
 
+const getDivisionCardTitleClass = (name?: string) => {
+  if (!name) return "text-2xl md:text-5xl leading-none";
+  const trimmed = name.trim();
+  const totalLen = trimmed.length;
+  const longestWordLen = Math.max(...trimmed.split(/\s+/).map((w) => w.length));
+
+  if (totalLen > 25 || longestWordLen > 13) {
+    return "text-base sm:text-lg md:text-2xl leading-tight";
+  }
+  if (totalLen > 14 || longestWordLen > 9) {
+    return "text-lg sm:text-xl md:text-3xl leading-tight";
+  }
+  return "text-2xl md:text-5xl leading-none";
+};
+
 export default function Home() {
   const bgImages = ["/1.jpg", "/2.jpg", "/3.jpg", "/4.jpg", "/5.jpg", "/6.jpg", "/7.jpg"];
   const [currentBg, setCurrentBg] = useState(0);
@@ -545,13 +560,7 @@ export default function Home() {
                         Unit_Dept // 0{(idx % baseDivisions.length) + 1}
                       </span>
                       <h3
-                        className={`font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 break-words ${
-                          item.name?.length > 25
-                            ? "text-base sm:text-lg md:text-2xl leading-tight"
-                            : item.name?.length > 15
-                              ? "text-lg sm:text-xl md:text-3xl leading-tight"
-                              : "text-2xl md:text-5xl leading-none"
-                        }`}
+                        className={`font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 break-words ${getDivisionCardTitleClass(item.name)}`}
                       >
                         {item.name}
                       </h3>

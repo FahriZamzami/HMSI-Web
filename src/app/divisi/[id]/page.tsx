@@ -81,6 +81,45 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
         });
     };
 
+    const getHeroDivisiNameClass = (name?: string) => {
+        if (!name) return "text-6xl md:text-8xl lg:text-9xl leading-[0.8]";
+        const trimmed = name.trim();
+        const totalLen = trimmed.length;
+        const longestWordLen = Math.max(...trimmed.split(/\s+/).map((w) => w.length));
+
+        if (totalLen > 28 || longestWordLen > 14) {
+            return "text-2xl sm:text-4xl md:text-5xl lg:text-6xl leading-[0.95]";
+        }
+        if (totalLen > 18 || longestWordLen > 11) {
+            return "text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.9]";
+        }
+        if (totalLen > 10 || longestWordLen > 7) {
+            return "text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.85]";
+        }
+        return "text-6xl md:text-8xl lg:text-9xl leading-[0.8]";
+    };
+
+    const getMemberNameClass = (name?: string) => {
+        if (!name) return "text-3xl md:text-4xl lg:text-4xl leading-tight";
+        const trimmed = name.trim();
+        const totalLen = trimmed.length;
+        const longestWordLen = Math.max(...trimmed.split(/\s+/).map((w) => w.length));
+
+        if (totalLen > 32 || longestWordLen > 14) {
+            return "text-lg sm:text-xl md:text-2xl lg:text-xl xl:text-2xl leading-tight";
+        }
+        if (totalLen > 22 || longestWordLen > 10) {
+            return "text-xl sm:text-2xl md:text-3xl lg:text-2xl xl:text-3xl leading-tight";
+        }
+        if (totalLen > 12 || longestWordLen > 7) {
+            return "text-2xl sm:text-3xl md:text-4xl lg:text-3xl xl:text-4xl leading-tight";
+        }
+        if (totalLen > 8 || longestWordLen > 5) {
+            return "text-3xl sm:text-4xl md:text-5xl lg:text-4xl xl:text-5xl leading-none";
+        }
+        return "text-4xl md:text-5xl lg:text-5xl xl:text-6xl leading-none";
+    };
+
     useEffect(() => {
         const fetchDivisi = async () => {
             setIsLoading(true);
@@ -167,7 +206,7 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
                 <span className="text-orange-400 font-mono text-[10px] md:text-xs tracking-[0.5em] block mb-4">
                 DIVISION_PROFILE // {divisiData.periode?.periode}
                 </span>
-                <h1 className="text-6xl md:text-8xl lg:text-9xl font-black italic tracking-tighter leading-[0.8] text-white uppercase drop-shadow-2xl">
+                <h1 className={`font-black italic tracking-tighter text-white uppercase drop-shadow-2xl break-words ${getHeroDivisiNameClass(divisiData.divisiName)}`}>
                 {divisiData.divisiName}
                 </h1>
             </div>
@@ -247,11 +286,7 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
 
                     <div className="space-y-2">
                         {/* Nama Pengurus Terpilih */}
-                        <h2 className={`font-bold text-white leading-none tracking-tight uppercase [text-shadow:0_10px_30px_rgba(0,0,0,0.8)] break-words w-full ${
-                            selectedMember?.pengurusName?.length > 25 ? "text-2xl md:text-3xl lg:text-4xl" :
-                            selectedMember?.pengurusName?.length > 15 ? "text-3xl md:text-4xl lg:text-5xl" :
-                            "text-4xl md:text-5xl lg:text-7xl"
-                        }`}>
+                        <h2 className={`font-bold text-white tracking-tight uppercase [text-shadow:0_10px_30px_rgba(0,0,0,0.8)] break-words w-full ${getMemberNameClass(selectedMember?.pengurusName)}`}>
                             {selectedMember ? selectedMember.pengurusName : "Belum Ada Pengurus"}
                         </h2>
 
@@ -321,12 +356,20 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
                     <div className="w-full max-w-[280px] lg:max-w-[320px]">
                         
                         {/* Mini Header Selector */}
-                        <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-2">
-                            <div className="text-left">
+                        <div className="mb-4 flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+                            <div className="text-left min-w-0 flex-1">
                                 <span className="text-[9px] font-mono tracking-[0.3em] text-orange-400 block">SELECT_</span>
-                                <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-500">PENGURUS {divisiData.divisiName}</h4>
+                                <h4 className={`font-bold uppercase tracking-widest text-zinc-500 break-words leading-snug ${
+                                    divisiData.divisiName?.length > 20
+                                        ? "text-[9px]"
+                                        : divisiData.divisiName?.length > 12
+                                            ? "text-[10px]"
+                                            : "text-xs"
+                                }`}>
+                                    PENGURUS {divisiData.divisiName}
+                                </h4>
                             </div>
-                            <span className="text-[10px] font-mono text-zinc-600">
+                            <span className="text-[10px] font-mono text-zinc-600 shrink-0">
                                     {selectedMember ? String((divisiData.pengurus.findIndex((p: any) => p.pengurusId === selectedMember.pengurusId) + 1)).padStart(2, '0') : "00"} / {String(divisiData.pengurus?.length || 0).padStart(2, '0')}
                                 </span>
                         </div>
@@ -373,7 +416,13 @@ export default function PublicDivisiPage({ params }: { params: Promise<{ id: str
                                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent pt-12 pb-3 px-2.5 text-left z-10 pointer-events-none flex flex-col justify-end min-h-[60%]">
                                             
                                             {/* Menampilkan nama lengkap, teks membungkus rapi, tanpa split */}
-                                            <p className="text-[10px] lg:text-[11px] font-bold text-white uppercase tracking-tight leading-tight break-words line-clamp-2 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                                            <p className={`font-bold text-white uppercase tracking-tight leading-tight break-words line-clamp-2 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
+                                                member.pengurusName?.length > 24
+                                                    ? "text-[8.5px] lg:text-[9px]"
+                                                    : member.pengurusName?.length > 16
+                                                        ? "text-[9px] lg:text-[10px]"
+                                                        : "text-[10px] lg:text-[11px]"
+                                            }`}>
                                                 {member.pengurusName}
                                             </p>
                                             

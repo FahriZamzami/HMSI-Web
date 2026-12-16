@@ -30,8 +30,9 @@ export async function uploadImageWebp(file: File): Promise<string> {
   const fileName = `${Date.now()}-${Math.round(Math.random() * 1000)}.webp`;
   const filePath = join(uploadDir, fileName);
 
-  // 6. Proses kompresi dan konversi menggunakan Sharp
+  // 6. Proses auto-orientasi EXIF, kompresi, dan konversi menggunakan Sharp
   await sharp(buffer)
+    .rotate() // Auto-rotasi sesuai metadata EXIF kamera/HP agar foto tidak miring
     .webp({ quality: 80 }) // Kualitas 80% cukup baik untuk mengurangi ukuran drastis
     .toFile(filePath);
 

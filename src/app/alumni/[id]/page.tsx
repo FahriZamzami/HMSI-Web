@@ -129,7 +129,13 @@ export default function AlumniDetailPage() {
                 <div className="w-full max-w-[400px]">
                   <div className="group relative bg-black overflow-hidden shadow-lg hover:shadow-[0_0_30px_rgba(251,146,60,0.2)] transition-all duration-500 border border-orange-400 hover:border-orange-400 flex flex-col rounded-2xl">
                     <div className="relative z-10 flex-1 flex flex-col justify-start p-6 md:p-8 text-center">
-                      <h3 className="text-2xl md:text-4xl font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 leading-none">
+                      <h3 className={`font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 break-words ${
+                        divisiUtama.divisiName?.length > 25
+                          ? "text-lg md:text-2xl leading-tight"
+                          : divisiUtama.divisiName?.length > 15
+                            ? "text-xl md:text-3xl leading-tight"
+                            : "text-2xl md:text-4xl leading-none"
+                      }`}>
                         {divisiUtama.divisiName}
                       </h3>
                       <div className="w-full h-[1px] bg-white/50 my-4"></div>
@@ -172,7 +178,13 @@ export default function AlumniDetailPage() {
                     <div key={div.divisiId} className="w-full sm:w-[calc(50%-0.75rem)] md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] flex">
                       <div className="group relative bg-black overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(251,146,60,0.15)] transition-all duration-500 border border-orange-400 hover:border-orange-400 flex flex-col h-full w-full rounded-2xl">
                         <div className="relative z-10 flex-1 flex flex-col justify-start p-4 md:p-6 text-center">
-                          <h3 className="text-xl md:text-3xl font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 leading-none">
+                          <h3 className={`font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 break-words ${
+                            div.divisiName?.length > 25
+                              ? "text-base md:text-xl leading-tight"
+                              : div.divisiName?.length > 15
+                                ? "text-lg md:text-2xl leading-tight"
+                                : "text-xl md:text-3xl leading-none"
+                          }`}>
                             {div.divisiName}
                           </h3>
                           <div className="w-full h-[1px] bg-white/50 my-3"></div>
