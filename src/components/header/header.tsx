@@ -39,22 +39,24 @@ export default function Header() {
 
     return (
         <header className="fixed top-0 left-0 w-full z-[100] bg-black/40 backdrop-blur-md border-b border-white/5">
-            <nav className="max-w-[1800px] mx-auto px-4 md:px-8 py-2 md:py-3 flex items-center justify-between font-light uppercase relative">
-                <Link href="/" className="flex items-center gap-3 md:gap-4 group">
-                    <Image src="/logo-hmsi.png" alt="Logo" width={35} height={35} className="object-contain md:w-[45px] md:h-[45px]" priority />
-                    <div className="flex flex-col text-[8px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] leading-tight border-l border-white/20 pl-3 md:pl-4">
+            <nav className="max-w-[1800px] md:max-w-[96vw] mx-auto px-4 md:px-[2.2vw] py-2 md:py-[1.25vh] flex items-center justify-between font-light uppercase relative">
+                <Link href="/" className="flex items-center gap-3 md:gap-[0.85vw] group">
+                    <div className="relative w-[35px] h-[35px] md:w-[4.7vmin] md:h-[4.7vmin] shrink-0">
+                        <Image src="/logo-hmsi.png" alt="Logo" fill sizes="96px" className="object-contain" priority />
+                    </div>
+                    <div className="flex flex-col text-[8px] md:text-[1.05vmin] tracking-[0.2em] md:tracking-[0.3em] leading-tight border-l border-white/20 pl-3 md:pl-[0.85vw]">
                         <span>Himpunan Mahasiswa</span>
                         <span className="font-bold text-orange-400 uppercase">Sistem Informasi</span>
                     </div>
                 </Link>
                 
-                <div className="hidden md:flex items-center gap-10">
+                <div className="hidden md:flex items-center md:gap-[2.6vw]">
                     {navLinks.map((link) => (
                         <Link 
                             key={link.name} 
                             href={link.href} 
                             onClick={(e) => handleClick(e, link.href)}
-                            className="text-[10px] tracking-[0.4em] text-zinc-400 hover:text-white transition-all duration-300"
+                            className="text-[10px] md:text-[1.05vmin] tracking-[0.4em] text-zinc-400 hover:text-white transition-all duration-300 whitespace-nowrap"
                         >
                             {link.name}
                         </Link>

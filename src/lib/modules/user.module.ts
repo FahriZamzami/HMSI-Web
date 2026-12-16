@@ -117,7 +117,7 @@ export const UserModule = {
   },
 
   /**
-   * Mengubah status maintenance/active user
+   * Mengubah status maintenance/active situs publik
    */
   async updateStatus(userId: number, status: string) {
     if (!userId || !status) throw new Error("Data tidak lengkap");
@@ -125,15 +125,21 @@ export const UserModule = {
       throw new Error("Status tidak valid");
     }
 
-    const updatedUser = await prisma.user.update({
-      where: { userId },
+    // Sinkronkan status pada seluruh akun admin agar status situs publik konsisten
+    await prisma.user.updateMany({
       data: { status: status as any },
+    });
+
+    const updatedUser = await prisma.user.findUnique({
+      where: { userId },
       select: {
         userId: true,
         name: true,
         status: true,
-      }
+      },
     });
+
+    if (!updatedUser) throw new Error("User tidak ditemukan");
 
     return {
       message: "Status berhasil diubah",

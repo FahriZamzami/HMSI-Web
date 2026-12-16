@@ -5,19 +5,38 @@ const prisma = new PrismaClient();
 
 export const PublicModule = {
   /**
+   * Mengecek apakah situs sedang berada dalam mode Maintenance
+   * (berlaku untuk akun admin mana pun yang berstatus Maintenance,
+   * tidak bergantung pada username tertentu seperti 'admin' vs 'admin@hmsi.org').
+   */
+  async isMaintenanceMode(): Promise<boolean> {
+    const maintenanceAdmin = await prisma.user.findFirst({
+      where: { status: "Maintenance" },
+      select: { userId: true },
+    });
+    return Boolean(maintenanceAdmin);
+  },
+
+  /**
+   * Mengambil status mode Maintenance saat ini untuk pengecekan halaman publik
+   */
+  async getMaintenanceStatus() {
+    const isMaintenance = await this.isMaintenanceMode();
+    return {
+      message: isMaintenance ? "System is in maintenance" : "System is active",
+      isMaintenance,
+    };
+  },
+
+  /**
    * Mengambil data periode yang sedang 'Active', beserta daftar divisinya.
    * Hanya ada maksimal 1 periode aktif.
    */
   async getActivePeriodeData() {
     try {
-      // 1. Cek status Admin (user dengan name 'admin')
-      const adminUser = await prisma.user.findFirst({
-        where: { name: "admin" }
-      });
-
-      // Jika admin dalam mode Maintenance, abaikan periode aktif
-      if (adminUser?.status === "Maintenance") {
-        return { message: "System is in maintenance", data: null };
+      // 1. Cek apakah mode Maintenance sedang aktif
+      if (await this.isMaintenanceMode()) {
+        return { message: "System is in maintenance", isMaintenance: true, data: null };
       }
 
       // 2. Ambil data periode aktif
@@ -54,6 +73,9 @@ export const PublicModule = {
     if (!divisiId) throw new Error("ID Divisi dibutuhkan");
 
     try {
+      if (await this.isMaintenanceMode()) {
+        return { message: "System is in maintenance", isMaintenance: true, data: null };
+      }
       const divisi = await prisma.divisi.findUnique({
         where: { divisiId },
         include: {
@@ -90,6 +112,9 @@ export const PublicModule = {
    */
   async getAlumniPeriode() {
     try {
+      if (await this.isMaintenanceMode()) {
+        return { message: "System is in maintenance", isMaintenance: true, data: [] };
+      }
       const alumni = await prisma.periode.findMany({
         where: { status: { not: "Active" } },
         orderBy: { created: "desc" },
@@ -111,6 +136,9 @@ export const PublicModule = {
     if (!periodeId) throw new Error("ID Periode dibutuhkan");
 
     try {
+      if (await this.isMaintenanceMode()) {
+        return { message: "System is in maintenance", isMaintenance: true, data: null };
+      }
       const periode = await prisma.periode.findUnique({
         where: { periodeId },
         include: {
@@ -145,6 +173,9 @@ export const PublicModule = {
     if (!data.saran) throw new Error("Saran tidak boleh kosong");
 
     try {
+      if (await this.isMaintenanceMode()) {
+        throw new Error("Situs sedang dalam mode pemeliharaan (Maintenance)");
+      }
       let fileName = null;
       if (data.file) {
         fileName = await uploadImageWebp(data.file);
@@ -171,6 +202,9 @@ export const PublicModule = {
    */
   async getAllGallery() {
     try {
+      if (await this.isMaintenanceMode()) {
+        return { message: "System is in maintenance", isMaintenance: true, data: [] };
+      }
       const gItems: any[] = [];
 
       // 1. Ambil semua Periode yang punya gambar

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { PublicModule } from "@/lib/modules/public.module";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   try {
     const contentType = request.headers.get("content-type") || "";
@@ -33,6 +35,10 @@ export async function POST(request: Request) {
     let result;
 
     switch (action) {
+      case "get_maintenance_status":
+        result = await PublicModule.getMaintenanceStatus();
+        break;
+
       case "get_active_periode_data":
         result = await PublicModule.getActivePeriodeData();
         break;
@@ -64,7 +70,12 @@ export async function POST(request: Request) {
         );
     }
 
-    return NextResponse.json(result, { status: 200 });
+    return NextResponse.json(result, {
+      status: 200,
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate",
+      },
+    });
   } catch (error: any) {
     console.error("API Error [Public]:", error.message);
     return NextResponse.json(

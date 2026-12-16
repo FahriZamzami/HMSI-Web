@@ -98,49 +98,51 @@ export default function AlumniDetailPage() {
   return (
     <div className="min-h-screen bg-black text-white font-sans selection:bg-orange-400/30 overflow-x-hidden flex flex-col">
       
-      <Link href="/alumni" className="fixed top-6 left-6 md:top-8 md:left-8 z-50 inline-flex items-center gap-2 text-zinc-400 hover:text-orange-400 transition-colors group">
-        <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
-        <span className="font-mono text-sm uppercase tracking-widest hidden md:inline-block">Back</span>
+      <Link href="/alumni" className="fixed top-6 left-6 md:top-[3.3vh] md:left-[2.2vw] z-50 inline-flex items-center gap-2 md:gap-[0.6vw] text-zinc-400 hover:text-orange-400 transition-colors group">
+        <FaArrowLeft className="text-base md:text-[1.65vmin] group-hover:-translate-x-1 transition-transform" />
+        <span className="font-mono text-sm md:text-[1.45vmin] uppercase tracking-widest hidden md:inline-block">Back</span>
       </Link>
 
-      <main className="w-full relative pt-16 pb-20 flex-1">
+      <main className="w-full relative pt-16 pb-20 md:pt-[7vh] md:pb-[9vh] flex-1">
         {/* Background Accents */}
         <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-orange-400/5 rounded-full blur-[120px] mix-blend-screen translate-x-1/3 -translate-y-1/3"></div>
-          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[100px] mix-blend-screen -translate-x-1/2 translate-y-1/2"></div>
-          <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
+          <div className="absolute top-0 right-0 w-[800px] h-[800px] md:w-[83vmin] md:h-[83vmin] bg-orange-400/5 rounded-full blur-[120px] mix-blend-screen translate-x-1/3 -translate-y-1/3"></div>
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] md:w-[62vmin] md:h-[62vmin] bg-white/5 rounded-full blur-[100px] mix-blend-screen -translate-x-1/2 translate-y-1/2"></div>
+          <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '4.2vmin 4.2vmin' }}></div>
         </div>
 
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12 relative z-10">
+        <div className="max-w-[1200px] md:max-w-[min(86vw,125vh)] mx-auto px-6 md:px-[3vw] relative z-10">
           
-          <div className="text-center space-y-4 mb-16 md:mb-24">
-            <span className="text-orange-400 font-mono text-[10px] md:text-xs tracking-[0.5em] block uppercase">
+          <div className="text-center space-y-4 md:space-y-[1.6vh] mb-16 md:mb-[9vh]">
+            <span className="text-orange-400 font-mono text-[10px] md:text-[1.25vmin] tracking-[0.5em] block uppercase">
                PERIODE
             </span>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black italic tracking-tighter uppercase text-white drop-shadow-2xl leading-[0.9]">
+            <h1 className={`font-black italic tracking-tighter uppercase text-white drop-shadow-2xl leading-[0.9] whitespace-normal break-normal [overflow-wrap:break-word] ${
+              periode.periode?.length > 16 ? "text-4xl md:text-[6.5vmin]" : "text-5xl md:text-[10vmin]"
+            }`}>
                {periode.periode}
             </h1>
           </div>
 
-          <div className="flex flex-col items-center gap-10">
+          <div className="flex flex-col items-center gap-10 md:gap-[4vh]">
             {/* Divisi Pertama (Puncak Tengah) */}
             {divisiUtama && (
-              <div className="w-full flex justify-center mb-10">
-                <div className="w-full max-w-[400px]">
-                  <div className="group relative bg-black overflow-hidden shadow-lg hover:shadow-[0_0_30px_rgba(251,146,60,0.2)] transition-all duration-500 border border-orange-400 hover:border-orange-400 flex flex-col rounded-2xl">
-                    <div className="relative z-10 flex-1 flex flex-col justify-start p-6 md:p-8 text-center">
-                      <h3 className={`font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 break-words ${
+              <div className="w-full flex justify-center mb-10 md:mb-[4vh]">
+                <div className="w-full max-w-[400px] md:max-w-[min(32vw,42vh)]">
+                  <div className="group relative bg-black overflow-hidden shadow-lg hover:shadow-[0_0_30px_rgba(251,146,60,0.2)] transition-all duration-500 border border-orange-400 hover:border-orange-400 flex flex-col rounded-2xl md:rounded-[1.65vmin]">
+                    <div className="relative z-10 flex-1 flex flex-col justify-start p-6 md:p-[3.3vmin] text-center">
+                      <h3 className={`font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 whitespace-normal break-normal [overflow-wrap:break-word] ${
                         divisiUtama.divisiName?.length > 25
-                          ? "text-lg md:text-2xl leading-tight"
+                          ? "text-lg md:text-[2.4vmin] leading-tight"
                           : divisiUtama.divisiName?.length > 15
-                            ? "text-xl md:text-3xl leading-tight"
-                            : "text-2xl md:text-4xl leading-none"
+                            ? "text-xl md:text-[3.1vmin] leading-tight"
+                            : "text-2xl md:text-[3.8vmin] leading-none"
                       }`}>
                         {divisiUtama.divisiName}
                       </h3>
-                      <div className="w-full h-[1px] bg-white/50 my-4"></div>
+                      <div className="w-full h-[1px] bg-white/50 my-4 md:my-[1.6vh]"></div>
                       {divisiUtama.pengurus && divisiUtama.pengurus.length > 0 && (
-                        <div className="text-white/70 text-xs md:text-sm font-medium mt-3 tracking-wide space-y-1">
+                        <div className="text-white/70 text-xs md:text-[1.45vmin] font-medium mt-3 md:mt-[1.2vh] tracking-wide space-y-1 md:space-y-[0.4vh]">
                           {(() => {
                             const sorted = sortPengurus(divisiUtama.pengurus);
                             const stafList = sorted.filter(p => getRoleString(p) === "staf divisi");
@@ -149,13 +151,13 @@ export default function AlumniDetailPage() {
                             return (
                               <>
                                 {nonStafList.map((p, idx) => (
-                                  <p key={idx}><span className="font-semibold text-white">{p.role.replace(/_/g, " ")} :</span> {p.pengurusName}</p>
+                                  <p key={idx} className="whitespace-normal break-normal [overflow-wrap:break-word]"><span className="font-semibold text-white">{p.role.replace(/_/g, " ")} :</span> {p.pengurusName}</p>
                                 ))}
                                 {stafList.length > 0 && (
-                                  <div className="mt-3">
-                                    <p className="font-semibold text-white mb-1">Staf :</p>
+                                  <div className="mt-3 md:mt-[1.2vh]">
+                                    <p className="font-semibold text-white mb-1 md:mb-[0.4vh]">Staf :</p>
                                     {stafList.map((p, idx) => (
-                                      <p key={idx}>{p.pengurusName}</p>
+                                      <p key={idx} className="whitespace-normal break-normal [overflow-wrap:break-word]">{p.pengurusName}</p>
                                     ))}
                                   </div>
                                 )}
@@ -173,23 +175,23 @@ export default function AlumniDetailPage() {
             {/* Divisi Lainnya (Di bawah, grid max 3 kolom, center aligned) */}
             {divisiLainnya.length > 0 && (
                 <div className="w-full flex justify-center">
-                <div className="flex flex-wrap justify-center gap-6 md:gap-8 items-stretch w-full">
-                  {divisiLainnya.map((div: any, idx: number) => (
-                    <div key={div.divisiId} className="w-full sm:w-[calc(50%-0.75rem)] md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] flex">
-                      <div className="group relative bg-black overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(251,146,60,0.15)] transition-all duration-500 border border-orange-400 hover:border-orange-400 flex flex-col h-full w-full rounded-2xl">
-                        <div className="relative z-10 flex-1 flex flex-col justify-start p-4 md:p-6 text-center">
-                          <h3 className={`font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 break-words ${
+                <div className="flex flex-wrap justify-center gap-6 md:gap-[2.2vw] items-stretch w-full">
+                  {divisiLainnya.map((div: any) => (
+                    <div key={div.divisiId} className="w-full sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1.5vw)] flex">
+                      <div className="group relative bg-black overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(251,146,60,0.15)] transition-all duration-500 border border-orange-400 hover:border-orange-400 flex flex-col h-full w-full rounded-2xl md:rounded-[1.65vmin]">
+                        <div className="relative z-10 flex-1 flex flex-col justify-start p-4 md:p-[2.5vmin] text-center">
+                          <h3 className={`font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 whitespace-normal break-normal [overflow-wrap:break-word] ${
                             div.divisiName?.length > 25
-                              ? "text-base md:text-xl leading-tight"
+                              ? "text-base md:text-[2.1vmin] leading-tight"
                               : div.divisiName?.length > 15
-                                ? "text-lg md:text-2xl leading-tight"
-                                : "text-xl md:text-3xl leading-none"
+                                ? "text-lg md:text-[2.5vmin] leading-tight"
+                                : "text-xl md:text-[3.1vmin] leading-none"
                           }`}>
                             {div.divisiName}
                           </h3>
-                          <div className="w-full h-[1px] bg-white/50 my-3"></div>
+                          <div className="w-full h-[1px] bg-white/50 my-3 md:my-[1.2vh]"></div>
                           {div.pengurus && div.pengurus.length > 0 && (
-                            <div className="text-white/70 text-xs md:text-sm font-medium mt-3 tracking-wide space-y-1">
+                            <div className="text-white/70 text-xs md:text-[1.45vmin] font-medium mt-3 md:mt-[1.2vh] tracking-wide space-y-1 md:space-y-[0.4vh]">
                               {(() => {
                                 const sorted = sortPengurus(div.pengurus);
                                 const stafList = sorted.filter((p: any) => getRoleString(p) === "staf divisi");
@@ -198,13 +200,13 @@ export default function AlumniDetailPage() {
                                 return (
                                   <>
                                     {nonStafList.map((p: any, pidx: number) => (
-                                      <p key={pidx}><span className="font-semibold text-white">{p.role.replace(/_/g, " ")} :</span> {p.pengurusName}</p>
+                                      <p key={pidx} className="whitespace-normal break-normal [overflow-wrap:break-word]"><span className="font-semibold text-white">{p.role.replace(/_/g, " ")} :</span> {p.pengurusName}</p>
                                     ))}
                                     {stafList.length > 0 && (
-                                      <div className="mt-3">
-                                        <p className="font-semibold text-white mb-1">Staf :</p>
+                                      <div className="mt-3 md:mt-[1.2vh]">
+                                        <p className="font-semibold text-white mb-1 md:mb-[0.4vh]">Staf :</p>
                                         {stafList.map((p: any, pidx: number) => (
-                                          <p key={pidx}>{p.pengurusName}</p>
+                                          <p key={pidx} className="whitespace-normal break-normal [overflow-wrap:break-word]">{p.pengurusName}</p>
                                         ))}
                                       </div>
                                     )}
@@ -222,7 +224,7 @@ export default function AlumniDetailPage() {
             )}
             
             {(!divisiUtama && divisiLainnya.length === 0) && (
-              <div className="text-zinc-500 font-mono tracking-widest text-sm uppercase mt-10">
+              <div className="text-zinc-500 font-mono tracking-widest text-sm md:text-[1.45vmin] uppercase mt-10 md:mt-[4vh]">
                 Belum ada divisi yang tercatat pada periode ini
               </div>
             )}
