@@ -6,9 +6,9 @@ import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "
 import {
   FaInstagram,
   FaFacebookF,
-  FaTwitter,
   FaLinkedinIn,
-  FaTiktok
+  FaTiktok,
+  FaEnvelope
 } from "react-icons/fa";
 
 import Header from "@/components/header/header";
@@ -35,6 +35,39 @@ interface GalleryItem {
 }
 
 const emptySubscribe = () => () => {};
+
+const SOCIAL_LINKS = [
+  {
+    Icon: FaInstagram,
+    href: "https://www.instagram.com/hmsi_unand",
+    label: "Instagram HMSI UNAND",
+    external: true,
+  },
+  {
+    Icon: FaFacebookF,
+    href: "https://www.facebook.com/hmsiunand",
+    label: "Facebook HMSI UNAND",
+    external: true,
+  },
+  {
+    Icon: FaLinkedinIn,
+    href: "https://www.linkedin.com/company/hmsi-unand/home/",
+    label: "LinkedIn HMSI UNAND",
+    external: true,
+  },
+  {
+    Icon: FaTiktok,
+    href: "https://www.tiktok.com/@hmsi_unand",
+    label: "TikTok HMSI UNAND",
+    external: true,
+  },
+  {
+    Icon: FaEnvelope,
+    href: "mailto:officialsi.unand@gmail.com",
+    label: "Email: officialsi.unand@gmail.com",
+    external: false,
+  },
+];
 
 const getDivisionCardTitleClass = (name?: string) => {
   if (!name) return "text-2xl md:text-[4.8vmin] leading-none";
@@ -406,10 +439,17 @@ export default function Home() {
         </div>
 
         {/* BOTTOM NAVIGATION (Social & Scroll) */}
-        <div className="relative z-20 w-full pb-20 md:pb-[5vh] px-6 md:px-[2.5vw] md:pl-[5vw] space-y-8 md:space-y-[3.2vh]">
+        <div className="relative z-30 w-full pb-20 md:pb-[5vh] px-6 md:px-[2.5vw] md:pl-[5vw] space-y-8 md:space-y-[3.2vh]">
           <div className="flex items-center justify-center gap-6 md:gap-[1.6vw] md:justify-start">
-            {[FaInstagram, FaFacebookF, FaTwitter, FaLinkedinIn, FaTiktok].map((Icon, i) => (
-              <a key={i} href="#" className="text-white/60 hover:text-orange-400 text-xl md:text-[2.1vmin] transition-all duration-300">
+            {SOCIAL_LINKS.map(({ Icon, href, label, external }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                title={label}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="text-white/60 hover:text-orange-400 text-xl md:text-[2.1vmin] transition-all duration-300"
+              >
                 <Icon />
               </a>
             ))}

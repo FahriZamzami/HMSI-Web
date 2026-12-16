@@ -4,20 +4,45 @@ import Image from "next/image";
 import { 
     FaInstagram, 
     FaFacebookF, 
-    FaTwitter, 
     FaLinkedinIn, 
-    FaTiktok 
+    FaTiktok,
+    FaEnvelope
 } from "react-icons/fa";
 
-export default function Footer() {
-    const socialMedias = [
-        { Icon: FaInstagram, href: "#" },
-        { Icon: FaFacebookF, href: "#" },
-        { Icon: FaTwitter, href: "#" },
-        { Icon: FaLinkedinIn, href: "#" },
-        { Icon: FaTiktok, href: "#" },
-    ];
+const SOCIAL_MEDIAS = [
+    {
+        Icon: FaInstagram,
+        href: "https://www.instagram.com/hmsi_unand",
+        label: "Instagram HMSI UNAND",
+        external: true,
+    },
+    {
+        Icon: FaFacebookF,
+        href: "https://www.facebook.com/hmsiunand",
+        label: "Facebook HMSI UNAND",
+        external: true,
+    },
+    {
+        Icon: FaLinkedinIn,
+        href: "https://www.linkedin.com/company/hmsi-unand/home/",
+        label: "LinkedIn HMSI UNAND",
+        external: true,
+    },
+    {
+        Icon: FaTiktok,
+        href: "https://www.tiktok.com/@hmsi_unand",
+        label: "TikTok HMSI UNAND",
+        external: true,
+    },
+    {
+        Icon: FaEnvelope,
+        href: "mailto:officialsi.unand@gmail.com",
+        label: "Email: officialsi.unand@gmail.com",
+        external: false,
+    },
+];
 
+export default function Footer() {
     return (
         <footer className="relative w-full snap-start bg-[#0a0a0a] border-t border-white/5 py-12 md:py-[8vh] flex flex-col justify-center">
         <div className="max-w-[1800px] md:max-w-[94vw] mx-auto w-full px-8 md:px-[4.2vw] flex flex-col md:flex-row justify-between items-center md:items-end gap-12 md:gap-[3vw]">
@@ -38,19 +63,28 @@ export default function Footer() {
             </div>
             </div>
 
-            {/* SISI KANAN: Social Media & Links */}
-            <div className="flex flex-col items-center md:items-end gap-8 md:gap-[3vh]">
+            {/* SISI KANAN: Social Media & Email */}
+            <div className="flex flex-col items-center md:items-end gap-3 md:gap-[1.5vh]">
             <div className="flex items-center gap-6 md:gap-[1.6vw]">
-                {socialMedias.map(({ Icon, href }, i) => (
+                {SOCIAL_MEDIAS.map(({ Icon, href, label, external }) => (
                 <a 
-                    key={i} 
-                    href={href} 
+                    key={label} 
+                    href={href}
+                    aria-label={label}
+                    title={label}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="text-zinc-500 hover:text-orange-400 text-sm md:text-[1.65vmin] transition-all duration-300"
                 >
                     <Icon />
                 </a>
                 ))}
             </div>
+            <a
+                href="mailto:officialsi.unand@gmail.com"
+                className="text-[9px] md:text-[1.05vmin] font-mono tracking-[0.2em] text-zinc-500 hover:text-orange-400 transition-colors"
+            >
+                officialsi.unand@gmail.com
+            </a>
             </div>
 
         </div>
