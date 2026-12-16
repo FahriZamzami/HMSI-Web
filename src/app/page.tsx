@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import {
   FaInstagram,
   FaFacebookF,
@@ -14,19 +14,41 @@ import {
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 
+interface DivisiItem {
+  divisiId: number;
+  divisiName: string;
+  gambarDivisi?: string | null;
+}
+
+interface PeriodeData {
+  periodeId?: number;
+  periode: string;
+  gambarPeriode?: string | null;
+  divisi?: DivisiItem[];
+}
+
+interface GalleryItem {
+  type: string;
+  img: string;
+  title: string;
+  description?: string;
+}
+
+const emptySubscribe = () => () => {};
+
 export default function Home() {
   const bgImages = ["/1.jpg", "/2.jpg", "/3.jpg", "/4.jpg", "/5.jpg", "/6.jpg", "/7.jpg"];
   const [currentBg, setCurrentBg] = useState(0);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [isMaintenance, setIsMaintenance] = useState(false);
   const [isCheckingPeriode, setIsCheckingPeriode] = useState(true);
   const [hasPeriodeImage, setHasPeriodeImage] = useState(false);
   const [isMobileDevice, setIsMobileDevice] = useState(false);
-  const [activePeriode, setActivePeriode] = useState<any>(null);
+  const [activePeriode, setActivePeriode] = useState<PeriodeData | null>(null);
 
-  const [fetchedDivisions, setFetchedDivisions] = useState<any[]>([]);
+  const [fetchedDivisions, setFetchedDivisions] = useState<DivisiItem[]>([]);
   const [dynamicBgImages, setDynamicBgImages] = useState<string[]>(bgImages);
-  const [galleryItems, setGalleryItems] = useState<any[]>([]);
+  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
   const [selectedGalleryIndex, setSelectedGalleryIndex] = useState<number | null>(null);
   const selectedGalleryItem = selectedGalleryIndex !== null ? galleryItems[selectedGalleryIndex] : null;
 
@@ -56,9 +78,7 @@ export default function Home() {
   const isTeleporting = useRef(false);
 
   useEffect(() => {
-    setMounted(true);
-
-    // DETEKSI HASH JIKA DATANG DARI HALAMAN LAIR
+    // DETEKSI HASH JIKA DATANG DARI HALAMAN LAIN
     if (typeof window !== "undefined" && window.location.hash) {
       // Berikan sedikit delay (100-300ms) agar DOM & CSS Snap selesai me-render layout
       setTimeout(() => {
@@ -93,7 +113,7 @@ export default function Home() {
             setHasPeriodeImage(false);
           }
           if (data.data.divisi) {
-            data.data.divisi.forEach((d: any) => {
+            data.data.divisi.forEach((d: DivisiItem) => {
               if (d.gambarDivisi) {
                 bgs.push(`/uploads/${d.gambarDivisi}`);
               }
@@ -169,8 +189,8 @@ export default function Home() {
       setSaranText("");
       setSaranFile(null);
       setTimeout(() => setSaranSuccess(""), 5000);
-    } catch (err: any) {
-      alert(err.message);
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Terjadi kesalahan");
     } finally {
       setIsSubmittingSaran(false);
     }
@@ -242,14 +262,6 @@ export default function Home() {
     }
   };
 
-  const navLinks = [
-    { name: "HOME", href: "#home" },
-    { name: "PROFILE", href: "#profile" },
-    { name: "DIVISI", href: "#divisi" },
-    { name: "PROKER", href: "#proker" },
-    { name: "KONTAK", href: "#kontak" },
-  ];
-
   if (!mounted) return <div className="bg-black min-h-screen" />;
 
   if (isCheckingPeriode) {
@@ -270,7 +282,7 @@ export default function Home() {
             System in Maintenance
           </div>
           <h1 className="text-5xl md:text-7xl font-black italic tracking-tighter uppercase drop-shadow-2xl mb-6 leading-none">
-            We'll Be <br className="md:hidden" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Right Back</span>
+            We&apos;ll Be <br className="md:hidden" /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Right Back</span>
           </h1>
           <p className="text-neutral-400 text-sm md:text-base leading-relaxed font-light px-4">
             Himpunan Mahasiswa Sistem Informasi sedang dalam masa peralihan periode atau pembaharuan sistem. Silakan kembali lagi nanti untuk melihat kepengurusan yang baru.
@@ -528,11 +540,19 @@ export default function Home() {
 
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
 
-                    <div className="absolute bottom-4 left-4 md:bottom-8 md:left-8">
+                    <div className="absolute bottom-4 left-4 right-4 md:bottom-8 md:left-8 md:right-8">
                       <span className="text-orange-400 font-mono text-[8px] md:text-[9px] tracking-[0.3em] block mb-1 md:mb-2 opacity-60 uppercase">
                         Unit_Dept // 0{(idx % baseDivisions.length) + 1}
                       </span>
-                      <h3 className="text-2xl md:text-5xl font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 leading-none">
+                      <h3
+                        className={`font-black tracking-tighter uppercase italic text-white transition-colors duration-300 group-hover:text-orange-400 break-words ${
+                          item.name?.length > 25
+                            ? "text-base sm:text-lg md:text-2xl leading-tight"
+                            : item.name?.length > 15
+                              ? "text-lg sm:text-xl md:text-3xl leading-tight"
+                              : "text-2xl md:text-5xl leading-none"
+                        }`}
+                      >
                         {item.name}
                       </h3>
                     </div>

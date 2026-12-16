@@ -1,7 +1,6 @@
 import sharp from "sharp";
 import { join } from "path";
-import { writeFile, mkdir } from "fs/promises";
-import { existsSync } from "fs";
+import { mkdir } from "fs/promises";
 
 /**
  * Memproses dan mengunggah gambar ke folder public/uploads
@@ -21,9 +20,7 @@ export async function uploadImageWebp(file: File): Promise<string> {
 
   // 3. Persiapkan direktori public/uploads
   const uploadDir = join(process.cwd(), "public", "uploads");
-  if (!existsSync(uploadDir)) {
-    await mkdir(uploadDir, { recursive: true });
-  }
+  await mkdir(uploadDir, { recursive: true });
 
   // 4. Ubah File menjadi Buffer
   const bytes = await file.arrayBuffer();
